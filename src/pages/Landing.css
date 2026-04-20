@@ -3,83 +3,153 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f5f5f5;
+  background: #f0f2f5;
   padding: 20px;
 }
 
 .landing-card {
   background: white;
-  border-radius: 12px;
-  padding: 40px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  text-align: center;
+  border-radius: 16px;
+  padding: 40px 36px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
   width: 100%;
-  max-width: 400px;
+  max-width: 420px;
 }
 
-.title {
+.landing-title {
   font-size: 28px;
-  color: #333;
-  margin-bottom: 8px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 6px;
+  font-family: Georgia, serif;
 }
 
-.subtitle {
-  color: #666;
-  margin-bottom: 32px;
+.landing-subtitle {
+  color: #6b7280;
+  font-size: 14px;
+  margin-bottom: 28px;
 }
 
-.role-slider {
-  margin-bottom: 32px;
-}
-
-.slider-bg {
-  background: #f0f0f0;
-  border-radius: 40px;
+/* Role tabs */
+.role-tabs {
   display: flex;
-  position: relative;
-  padding: 4px;
+  gap: 8px;
+  margin-bottom: 28px;
 }
 
-.slider-indicator {
-  position: absolute;
-  top: 4px;
-  left: 4px;
-  width: calc(33.333% - 4px);
-  height: calc(100% - 8px);
-  background: white;
-  border-radius: 40px;
-  transition: transform 0.3s ease;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
-
-.role-option {
+.role-tab {
   flex: 1;
   padding: 10px;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  font-size: 16px;
-  position: relative;
-  z-index: 1;
-  transition: color 0.3s;
-}
-
-.role-option.active {
-  color: #4F46E5;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  background: white;
+  font-size: 14px;
   font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s;
 }
 
-.continue-btn {
+.role-tab:hover {
+  border-color: #4F46E5;
+  color: #4F46E5;
+}
+
+.role-tab-active {
+  border-color: #4F46E5;
+  color: #4F46E5;
+  background: #f5f3ff;
+}
+
+/* Fields */
+.field-group {
+  margin-bottom: 18px;
+}
+
+.field-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6b7280;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.field-input {
   width: 100%;
-  padding: 12px;
+  padding: 12px 14px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1f2937;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: #4F46E5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.08);
+}
+
+/* Toggle password button — sits in label top right */
+.toggle-password {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #4F46E5;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.toggle-password:hover {
+  color: #4338CA;
+}
+
+.eye-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Button */
+.login-btn {
+  width: 100%;
+  padding: 13px;
   background: #4F46E5;
   color: white;
   border: none;
   border-radius: 8px;
-  font-size: 16px;
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.2s;
 }
 
-.continue-btn:hover {
+.login-btn:hover {
   background: #4338CA;
+}
+
+/* Register link */
+.register-link {
+  text-align: center;
+  margin-top: 20px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.register-link a {
+  color: #4F46E5;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
 }

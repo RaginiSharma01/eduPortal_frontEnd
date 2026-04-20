@@ -37,11 +37,25 @@ const Register = () => {
     const dob = e.target.value;
     const birthDate = new Date(dob);
     const today = new Date();
+
+    // ✅ Future date validation
+    if (birthDate > today) {
+      alert("Date of birth cannot be in the future");
+      return;
+    }
+
     let age = today.getFullYear() - birthDate.getFullYear();
     const monthDiff = today.getMonth() - birthDate.getMonth();
     if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
       age--;
     }
+
+    // ✅ Sanity check
+    if (age > 120) {
+      alert("Please enter a valid date of birth");
+      return;
+    }
+
     setForm({ ...form, dob, age: age.toString() });
   };
 
@@ -51,22 +65,30 @@ const Register = () => {
     if (!form.email) return alert("Email is required");
     if (!form.phone) return alert("Phone number is required");
     if (!form.dob) return alert("Date of birth is required");
+
+    // ✅ Future DOB check
+    if (new Date(form.dob) > new Date()) {
+      alert("Date of birth cannot be in the future");
+      return false;
+    }
+
     if (!form.address) return alert("Address is required");
     if (!form.password) return alert("Password is required");
-    
+
     if (userType === "student") {
       if (!form.fatherName) return alert("Father's name is required");
       if (!form.motherName) return alert("Mother's name is required");
+      if (!form.guardianName) return alert("Guardian name is required"); // ✅ now required
       if (!form.occupation) return alert("Parent occupation is required");
       if (!form.height) return alert("Height is required");
       if (!form.weight) return alert("Weight is required");
     }
-    
+
     if (userType === "teacher") {
       if (!form.qualification) return alert("Qualification is required");
       if (!form.subjectsTeaching) return alert("Subjects teaching is required");
     }
-    
+
     return true;
   };
 
