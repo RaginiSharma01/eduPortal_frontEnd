@@ -1,7 +1,15 @@
 import { useState } from "react";
 import { verifyOtpApi, resendOtpApi } from "../../services/authApi";
 import { useNavigate } from "react-router-dom";
+import { jwtDecode } from "jwt-decode";
 import "./OTPModal.css";
+
+interface JwtPayload {
+  role: string;
+  email: string;
+  id: string;
+  exp: number;
+}
 
 const OTPModal = ({ email, onClose }: any) => {
   const [otp, setOtp] = useState("");
@@ -17,10 +25,21 @@ const OTPModal = ({ email, onClose }: any) => {
 
     setLoading(true);
     try {
-      await verifyOtpApi({ email, otp });
+      const res = await verifyOtpApi({ email, otp });
+      
+      // ✅ Store token returned after OTP verification
+      const token = res.data.token;
+      localStorage.setItem("token", token);
+
       alert("Email verified successfully!");
       onClose();
-      navigate("/dashboard");
+
+      // ✅ Decode and redirect based on role
+      const decoded = jwtDecode<JwtPayload>(token);
+      if (decoded.role === "admin") navigate("/admin/dashboard");
+      else if (decoded.role === "teacher") navigate("/teacher/dashboard");
+      else if (decoded.role === "student") navigate("/student/dashboard");
+
     } catch {
       alert("Invalid OTP. Please try again.");
     } finally {
@@ -47,13 +66,13 @@ const OTPModal = ({ email, onClose }: any) => {
           <h3>Verify Your Email</h3>
           <button className="modal-close" onClick={onClose}>×</button>
         </div>
-        
+
         <div className="modal-body">
           <p className="modal-text">
             We've sent a verification code to<br />
             <strong>{email}</strong>
           </p>
-          
+
           <input
             type="text"
             className="otp-input"
@@ -62,17 +81,17 @@ const OTPModal = ({ email, onClose }: any) => {
             onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
             maxLength={6}
           />
-          
+
           <div className="modal-buttons">
-            <button 
-              className="verify-button" 
+            <button
+              className="verify-button"
               onClick={handleVerify}
               disabled={loading}
             >
               {loading ? "Verifying..." : "Verify Email"}
             </button>
-            <button 
-              className="resend-button" 
+            <button
+              className="resend-button"
               onClick={handleResend}
               disabled={resendLoading}
             >
