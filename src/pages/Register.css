@@ -1,3 +1,4 @@
+/* Container */
 .register-container {
   min-height: 100vh;
   display: flex;
@@ -7,27 +8,39 @@
   padding: 40px 20px;
 }
 
+/* Card */
 .register-card {
   background: white;
-  border-radius: 12px;
+  border-radius: 16px; /* smoother */
   padding: 40px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); /* better depth */
   width: 100%;
   max-width: 600px;
 }
 
+/* Title */
 .register-title {
   font-size: 28px;
   color: #333;
   margin-bottom: 8px;
 }
 
+/* Subtitle */
 .register-subtitle {
   color: #666;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
   font-size: 14px;
 }
 
+/* ✅ Inline error */
+.error-text {
+  color: #ff4d4f;
+  font-size: 14px;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+/* Tabs */
 .role-tabs {
   display: flex;
   gap: 12px;
@@ -43,29 +56,33 @@
   cursor: pointer;
   font-size: 16px;
   color: #666;
-  transition: all 0.3s;
+  transition: all 0.2s ease;
 }
 
 .tab-btn.active {
   color: #4F46E5;
   border-bottom: 2px solid #4F46E5;
   margin-bottom: -13px;
+  font-weight: 600;
 }
 
+/* Form layout */
 .form-row {
   display: flex;
   gap: 16px;
   margin-bottom: 16px;
 }
 
+/* Inputs */
 .register-input {
   width: 100%;
   padding: 12px;
   margin-bottom: 16px;
   border: 1px solid #ddd;
-  border-radius: 6px;
+  border-radius: 8px; /* smoother */
   font-size: 14px;
   box-sizing: border-box;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form-row .register-input {
@@ -75,28 +92,38 @@
 .register-input:focus {
   outline: none;
   border-color: #4F46E5;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.1);
 }
 
 .register-input[readonly] {
   background-color: #f9f9f9;
 }
 
+/* Button */
 .register-btn {
   width: 100%;
   padding: 14px;
   background: #4F46E5;
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 16px;
   cursor: pointer;
   margin-top: 16px;
+  transition: all 0.2s ease;
 }
 
 .register-btn:hover {
   background: #4338CA;
 }
 
+/* Optional: disabled state (future use) */
+.register-btn:disabled {
+  background: #a5b4fc;
+  cursor: not-allowed;
+}
+
+/* Login link */
 .login-link {
   text-align: center;
   margin-top: 20px;
@@ -107,15 +134,27 @@
 .login-link a {
   color: #4F46E5;
   text-decoration: none;
+  font-weight: 500;
 }
 
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
 @media (max-width: 640px) {
   .register-card {
     padding: 24px;
   }
-  
+
   .form-row {
     flex-direction: column;
     gap: 0;
   }
+}
+
+
+/* ✅ Bug 3 fix: spacing after the last form-row in student section */
+.form-row-mb {
+  margin-bottom: 16px;
 }
